@@ -1,0 +1,101 @@
+{
+    "name": "umbot-db-coordination",
+    "version": "0.1.0",
+    "description": "SQL implementations of umbot IDeliveryDedup and ITurnQueue over Knex (PostgreSQL, MySQL, SQLite) for multi-instance bots",
+    "keywords": [
+        "umbot",
+        "universal-bot",
+        "knex",
+        "database",
+        "sql",
+        "postgresql",
+        "mysql",
+        "sqlite",
+        "coordination",
+        "delivery-dedup",
+        "turn-queue",
+        "multi-instance",
+        "serverless",
+        "telegram-bot",
+        "typescript",
+        "bot-framework"
+    ],
+    "author": {
+        "name": "Maxim-M",
+        "email": "maximco36895@yandex.ru",
+        "url": "https://github.com/max36895"
+    },
+    "license": "MIT",
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "type": "commonjs",
+    "homepage": "https://github.com/max36895/umbot-db-coordination#readme",
+    "bugs": {
+        "url": "https://github.com/max36895/umbot-db-coordination/issues"
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/max36895/umbot-db-coordination.git"
+    },
+    "engines": {
+        "node": ">=20.20.2"
+    },
+    "files": [
+        "dist",
+        "README.md",
+        "LICENSE.md",
+        "CHANGELOG.md",
+        "docs"
+    ],
+    "scripts": {
+        "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+        "build": "npm run clean && tsc -p tsconfig.build.json",
+        "pretest": "npm run build",
+        "test": "jest",
+        "test:unit": "jest tests/unit",
+        "test:integration": "jest tests/integration",
+        "test:coverage": "jest --coverage",
+        "typecheck": "tsc --noEmit",
+        "lint": "eslint . --ext .ts,.js",
+        "lint:fix": "eslint . --ext .ts,.js --fix",
+        "prettier": "prettier --write .",
+        "prettier:check": "prettier --check .",
+        "check": "npm run prettier:check && npm run typecheck && npm run lint",
+        "ci": "npm run check && npm test",
+        "prepublishOnly": "npm run build"
+    },
+    "peerDependencies": {
+        "knex": "^3.1.0",
+        "umbot": "^3.2.0"
+    },
+    "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "@types/jest": "^30.0.0",
+        "@types/node": "^20.19.43",
+        "better-sqlite3": "^12.4.1",
+        "eslint": "^10.13.0",
+        "eslint-config-prettier": "^10.1.8",
+        "eslint-plugin-security": "^4.2.0",
+        "globals": "^17.13.0",
+        "jest": "^30.5.2",
+        "knex": "^3.1.0",
+        "pg": "^8.23.1",
+        "pg-mem": "^3.0.14",
+        "prettier": "^3.9.10",
+        "ts-jest": "^29.4.15",
+        "typescript": "^5.9.3",
+        "typescript-eslint": "^8.72.1",
+        "umbot": "^3.2.0"
+    },
+    "funding": {
+        "type": "individual",
+        "url": "https://boosty.to/max36895/donate"
+    },
+    "maintainers": [
+        {
+            "name": "max36895",
+            "email": "maximco36895@yandex.ru",
+            "url": "https://github.com/max36895"
+        }
+    ]
+}

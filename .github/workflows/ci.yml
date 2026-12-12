@@ -1,0 +1,68 @@
+name: CI
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: ci-${{ github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    test:
+        name: Node ${{ matrix.node }}
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        strategy:
+            fail-fast: false
+            matrix:
+                node: ['20.20.2', '24']
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                  path: adapter
+            # Пакет требует ещё не опубликованный umbot ^3.2.0: до релиза CI
+            # собирает соседний checkout и подставляет его только на время прогона.
+            - uses: actions/checkout@v4
+              with:
+                  repository: max36895/universal_bot-ts
+                  ref: v-3.2.0
+                  path: universal_bot-ts
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: ${{ matrix.node }}
+            - name: Build umbot
+              working-directory: universal_bot-ts
+              run: npm install && npm run build
+            - name: Install dependencies
+              working-directory: adapter
+              run: |
+                  if npm view umbot@3.2.0 version >/dev/null 2>&1; then
+                    npm install
+                  else
+                    npm install --no-save umbot@file:../universal_bot-ts
+                  fi
+            - name: Guard against a local umbot dependency
+              working-directory: adapter
+              run: |
+                  if grep -q 'file:../universal_bot-ts' package.json; then
+                    echo "::error::devDependencies.umbot должна указывать на ^3.2.0, а не на локальный checkout (см. RELEASING.md)."
+                    exit 1
+                  fi
+            - name: Tests (build + unit + SQLite integration)
+              working-directory: adapter
+              run: npm test
+            - name: Typecheck
+              working-directory: adapter
+              run: npm run typecheck
+            - name: Lint
+              working-directory: adapter
+              run: npm run lint
+            - name: Prettier
+              working-directory: adapter
+              run: npm run prettier:check
